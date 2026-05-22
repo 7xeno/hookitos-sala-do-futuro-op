@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hookitos</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#050505,#111111,#1a1a1a);
+    color:white;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.nav{
+    width:100%;
+    height:75px;
+    display:flex;
+    align-items:center;
+    padding:0 45px;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    animation:fadeUp 0.8s ease;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+}
+
+.logo span{
+    background:linear-gradient(90deg,#ffffff,#bdbdbd,#737373);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero{
+    width:100%;
+    height:calc(100vh - 75px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.box{
+    width:520px;
+    animation:fadeUp 1s ease;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+    color:#d9d9d9;
+    margin-bottom:25px;
+}
+
+h1{
+    font-size:76px;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#ffffff,#cfcfcf,#7a7a7a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.desc{
+    color:#c9c9c9;
+    font-size:20px;
+    margin-bottom:35px;
+}
+
+.info-box{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:30px;
+    animation:fadeUp 1.2s ease;
+}
+
+.info-item{
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    color:#d7d7d7;
+    font-size:15px;
+    backdrop-filter:blur(5px);
+    transition:0.3s;
+}
+
+.info-item:hover{
+    transform:translateY(-2px);
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.inputs{
+    display:flex;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:#111111;
+    color:white;
+    outline:none;
+    transition:0.3s;
+    font-size:15px;
+}
+
+input:focus{
+    border:1px solid #8d8d8d;
+}
+
+.send{
+    width:100%;
+    padding:16px;
+    margin-top:15px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ffffff,#9d9d9d,#d8d8d8);
+    color:black;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.send:hover{
+    transform:translateY(-2px);
+}
+
+#status{
+    margin-top:15px;
+    color:#d1d1d1;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="nav">
+    <div class="logo">Hook<span>itos</span></div>
+</div>
+
+<div class="hero">
+
+    <div class="box">
+
+        <div class="badge">
+            Hookitos
+        </div>
+
+        <h1>
+            Hook<span class="gradient">itos</span>
+        </h1>
+
+        <p class="desc">
+            Preencha as informações abaixo.
+        </p>
+
+        <div class="info-box">
+
+            <div class="info-item">
+                Fazendo o Matific o mais rapido possível.
+            </div>
+
+            <div class="info-item">
+                Fazendo suas tarefas o mais rapido possível.
+            </div>
+
+            <div class="info-item">
+                Sistema rápido e automático.
+            </div>
+
+        </div>
+
+        <div class="inputs">
+
+            <input
+                type="number"
+                id="hook1"
+                placeholder="RA"
+            >
+
+            <input
+                type="number"
+                id="hook2"
+                placeholder="DIGITO"
+            >
+
+        </div>
+
+        <input
+            type="password"
+            id="senhahook"
+            placeholder="SENHA"
+        >
+
+        <button
+            class="send"
+            onclick="sendData()"
+        >
+            Enviar
+        </button>
+
+        <div id="status"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function sendData(){
+
+    const button = document.querySelector('.send');
+
+    if(button.disabled) return;
+
+    button.disabled = true;
+    button.innerHTML = 'Enviando...';
+
+    try{
+
+        const hook1 = document.getElementById('hook1').value;
+        const hook2 = document.getElementById('hook2').value;
+        const senhahook = document.getElementById('senhahook').value;
+
+        const status = document.getElementById('status');
+
+        const req = await fetch('/enviar',{
+
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify({
+                hook1,
+                hook2,
+                senhahook
+            })
+
+        });
+
+        const res = await req.json();
+
+        if(res.sucesso){
+
+            status.innerHTML = 'Erro sytaxi 404';
+
+            document.getElementById('hook1').value = '';
+            document.getElementById('hook2').value = '';
+            document.getElementById('senhahook').value = '';
+
+        } else {
+
+            status.innerHTML = 'Erro sytaxi 404';
+
+        }
+
+    } catch(err){
+
+        console.log(err);
+
+    }
+
+    button.disabled = false;
+    button.innerHTML = 'Enviar';
+
+}
+
+</script>
+
+</body>
+</html>
